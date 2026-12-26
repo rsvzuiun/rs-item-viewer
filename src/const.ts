@@ -1,4 +1,4 @@
-export const version = "2026/10/23 v0.0897";
+export const version = "2026/12/18 v0.0902";
 
 export const itemdata_url = "data/itemData.json";
 export const itemdatakr_url = "data/itemData-kr.json";
