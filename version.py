@@ -2,9 +2,12 @@ import winreg
 
 
 def get_version(sub_key: str) -> str:
-    dw_version, _ = winreg.QueryValueEx(
-        winreg.OpenKeyEx(winreg.HKEY_CURRENT_USER, sub_key), "Version"
-    )
+    try:
+        dw_version, _ = winreg.QueryValueEx(
+            winreg.OpenKeyEx(winreg.HKEY_CURRENT_USER, sub_key), "Version"
+        )
+    except FileNotFoundError:
+        return "missing"
     return f"v{dw_version / 10000:.4f}"
 
 
