@@ -126,21 +126,26 @@ def _(RSPath, decode_item, is_cli):
 
 @app.cell
 def _():
-    rs_dir_jp, _ = winreg.QueryValueEx(
-        winreg.OpenKeyEx(
-            winreg.HKEY_CURRENT_USER,
-            R"Software\L&K Logic Korea\Red Stone for Japan",
-        ),
-        "Path",
-    )
+    try:
+        rs_dir_jp, _ = winreg.QueryValueEx(
+            winreg.OpenKeyEx(
+                winreg.HKEY_CURRENT_USER,
+                R"Software\L&K Logic Korea\Red Stone for Japan",
+            ),
+            "Path",
+        )
+    except FileNotFoundError:
+        rs_dir_jp = "."
 
-    rs_dir_kr, _ = winreg.QueryValueEx(
-        winreg.OpenKeyEx(
-            winreg.HKEY_CURRENT_USER, R"Software\L&K Logic Korea\Red Stone"
-        ),
-        "Path",
-    )
-
+    try:
+        rs_dir_kr, _ = winreg.QueryValueEx(
+            winreg.OpenKeyEx(
+                winreg.HKEY_CURRENT_USER, R"Software\L&K Logic Korea\Red Stone"
+            ),
+            "Path",
+        )
+    except FileNotFoundError:
+        rs_dir_kr = "."
 
     def RSPath(child: str, *, kr: bool = False) -> Path:
         if kr:
